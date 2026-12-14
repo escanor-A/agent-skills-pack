@@ -86,12 +86,12 @@ def fetch_licence(entry):
 
 
 def show_list(catalog, category=None):
-    print("{:<32}{:<16}{:<10}{}".format("SKILL", "CATEGORY", "LICENCE", "SOURCE"))
+    print("{:<32}{:<16}{:<12}{}".format("SKILL", "CATEGORY", "LICENCE", "SOURCE"))
     for entry in catalog["skills"]:
         if category and entry["category"] != category:
             continue
         source = "{}/{}".format(entry["repo"], entry["path"])
-        print("{:<32}{:<16}{:<10}{}".format(entry["name"], entry["category"], entry["licence"], source))
+        print("{:<32}{:<16}{:<12}{}".format(entry["name"], entry["category"], entry["licence"], source))
 
 
 def install(entry, dest_root, force=False):
